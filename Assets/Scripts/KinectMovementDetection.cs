@@ -40,7 +40,6 @@ public class KinectMovementDetection : MonoBehaviour
     private Vector3 _previousRightHandPosition;
     private Vector3 _previousSpineBasePosition;
 
-    private ulong trackingID = 0;
     public float handSpeed = 1;
 
     public TextMeshProUGUI changeStateText;
@@ -73,6 +72,14 @@ public class KinectMovementDetection : MonoBehaviour
         }
     }
 
+    public bool IsBodyDetected(Body body)
+    {
+        if (body != null && body.IsTracked)
+            return true;
+
+        return false;
+    }
+
     // Update is called once per frame
     void Update()
     {
@@ -89,16 +96,13 @@ public class KinectMovementDetection : MonoBehaviour
                 frame.GetAndRefreshBodyData(_bodies);
 
                 Body firstTrackedBody = null;
-
+                int i = 0;
                 foreach (var body in _bodies)
                 {
-                    if (body != null && body.IsTracked && (body.TrackingId == trackingID || trackingID == 0 || _sensor.BodyFrameSource.BodyCount == 1))
+                    i++;
+                    if (IsBodyDetected(body))
                     {
                         firstTrackedBody = body;
-                        if (trackingID == 0 || _sensor.BodyFrameSource.BodyCount == 1)
-                        {
-                            trackingID = body.TrackingId;
-                        }
                         break;
                     }
                 }
@@ -124,16 +128,19 @@ public class KinectMovementDetection : MonoBehaviour
         {
             // Debug.Log("Player moved to the left lane.");
             _movement = "Left";
+            GameManager.instance.currentPosition = _movement;
         }
         else if (joints[JointType.SpineMid].Position.X > RightLaneThreshold)
         {
             // Debug.Log("Player moved to the right lane.");
             _movement = "Right";
+            GameManager.instance.currentPosition = _movement;
         }
         else if (joints[JointType.SpineMid].Position.X > LeftLaneThreshold && joints[JointType.SpineMid].Position.X < RightLaneThreshold)
         {
             // Debug.Log("Player moved to the middle lane.");
             _movement = "Middle";
+            GameManager.instance.currentPosition = _movement;
         }
     }
 

@@ -145,11 +145,11 @@ public class BodySourceView : MonoBehaviour
             GameObject jointObj = GameObject.CreatePrimitive(PrimitiveType.Cube);
 
             LineRenderer lr = jointObj.AddComponent<LineRenderer>();
-            lr.useWorldSpace = false;
+            lr.useWorldSpace = true;
             lr.material = BoneMaterial;
             lr.positionCount = 2;
-            lr.startWidth = 0.05f;
-            lr.endWidth = 0.05f;
+            lr.startWidth = 0.1f;
+            lr.endWidth = 0.1f;
 
             jointObj.transform.localScale = Vector3.one * 0.18f;
             jointObj.name = jt.ToString();
@@ -194,10 +194,21 @@ public class BodySourceView : MonoBehaviour
             LineRenderer lr = jointObj.GetComponent<LineRenderer>();
             if(targetJoint.HasValue)
             {
-                lr.SetPosition(0, jointObj.localPosition);
-                lr.SetPosition(1, GetVector3FromJoint(targetJoint.Value));
-                lr.startColor = GetBoneColorForState(sourceJoint.TrackingState);
-                lr.endColor = GetBoneColorForState(targetJoint.Value.TrackingState);
+                lr.enabled = true;
+
+                lr.SetPosition(0, jointObj.position);
+
+                lr.SetPosition(1, bodyObject.transform.TransformPoint(
+                    GetVector3FromJoint(targetJoint.Value)
+                ));
+
+                lr.startColor = GetBoneColorForState(
+                    sourceJoint.TrackingState
+                );
+
+                lr.endColor = GetBoneColorForState(
+                    targetJoint.Value.TrackingState
+                );
             }
             else
             {
