@@ -55,13 +55,23 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
-    public void Retry()
+    public void Restart() // Recommance avec Tutoriel
     {
         gameOverMenu.SetActive(false);
 
         Time.timeScale = 1f;
         Destroy(GameManager.instance);
         SceneManager.LoadSceneAsync(1);
+    }
+
+    public void Retry() // Recommance sans Tutoriel
+    {
+        gameOverMenu.SetActive(false);
+        Time.timeScale = 1f;
+        SceneManager.LoadSceneAsync(2);
+        GameManager.instance.RestartGame();
+        countdownText.gameObject.SetActive(true);
+        _resumeCoroutine = StartCoroutine(ResumeAfterDelay(4));
     }
 
     public void Resume()
