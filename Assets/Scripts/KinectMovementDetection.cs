@@ -55,7 +55,7 @@ public class KinectMovementDetection : MonoBehaviour
         _changeStateAnimator = changeStateText.GetComponent<Animator>();
 
         _player = GameObject.FindGameObjectWithTag("Player");
-}
+    }
 
     // Start is called before the first frame update
     void Start()
@@ -197,7 +197,7 @@ public class KinectMovementDetection : MonoBehaviour
 
                     if (oldState == PlayerState.Steam)
                     {
-                        UpdateChangeStateText("CONDENSATION");
+                        UpdateChangeStateText("LIQUEFACTION");
 
                         Vector3 particuleSpawnPoint = _player.transform.position + new Vector3(0f, 8.0f, 0f);
 
@@ -254,7 +254,7 @@ public class KinectMovementDetection : MonoBehaviour
 
                 if (oldState == PlayerState.Steam)
                 {
-                    UpdateChangeStateText("CONDENSATION SOLIDE");
+                    UpdateChangeStateText("CONDENSATION");
 
                     Vector3 particuleSpawnPoint = _player.transform.position + new Vector3(0f, 10.0f, 0f);
 
@@ -296,7 +296,7 @@ public class KinectMovementDetection : MonoBehaviour
 
                 if (oldState == PlayerState.Water)
                 {
-                    UpdateChangeStateText("EVAPORATION");
+                    UpdateChangeStateText("VAPORISATION");
 
                     Vector3 particuleSpawnPoint = _player.transform.position + new Vector3(0f, 1.5f, 0f);
 
