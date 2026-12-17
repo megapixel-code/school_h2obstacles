@@ -124,16 +124,19 @@ public class KinectMovementDetection : MonoBehaviour
         {
             // Debug.Log("Player moved to the left lane.");
             _movement = "Left";
+            GameManager.instance.currentPosition = _movement;
         }
         else if (joints[JointType.SpineMid].Position.X > RightLaneThreshold)
         {
             // Debug.Log("Player moved to the right lane.");
             _movement = "Right";
+            GameManager.instance.currentPosition = _movement;
         }
         else if (joints[JointType.SpineMid].Position.X > LeftLaneThreshold && joints[JointType.SpineMid].Position.X < RightLaneThreshold)
         {
             // Debug.Log("Player moved to the middle lane.");
             _movement = "Middle";
+            GameManager.instance.currentPosition = _movement;
         }
     }
 

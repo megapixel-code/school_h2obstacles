@@ -13,12 +13,14 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject SolideTuto;
     [SerializeField] private GameObject GazeuxTuto;
     [SerializeField] private GameObject LiquideTuto;
+    [SerializeField] private GameObject MovementTuto;
     [SerializeField] private TextMeshProUGUI textTuto;
     [SerializeField] private RawImage iconeImage;
     [SerializeField] private Image moveImage;
 
     [SerializeField] private Texture vapeurTexture;
     [SerializeField] private Texture eauTexture;
+    [SerializeField] private Texture leftTexture;
 
     [SerializeField] private GameObject gameOverMenu;
     [SerializeField] private TextMeshProUGUI scoreText;
@@ -44,6 +46,8 @@ public class GameManager : MonoBehaviour
     private int lastObstacleType = -1;
 
     public string currentState = "Water";
+
+    public string currentPosition = "Middle"; 
 
     private void Start()
     {
@@ -100,6 +104,19 @@ public class GameManager : MonoBehaviour
         textTuto.text = text3;
         // obstacle
         LiquideTuto.SetActive(true);
+    }
+
+    public void Tutoriel4()
+    {
+        // 3) Transformer de vapeur en eau
+        LiquideTuto.SetActive(false);
+
+        iconeImage.texture = leftTexture;
+
+        string text4 = "Enfin, deplacer vous vers la gauche pour changer de ligne !";
+        textTuto.text = text4;
+        // obstacle
+        MovementTuto.SetActive(true);
     }
 
 
@@ -215,8 +232,13 @@ public class GameManager : MonoBehaviour
             }
             if(goTuto == 3 && currentState == "Water")
             {
+                goTuto = 4;
+                Tutoriel4();
+            }
+            if(goTuto == 4 && currentPosition == "Left")
+            {
                 goTuto = 0;
-                LiquideTuto.SetActive(false);
+                MovementTuto.SetActive(false);
                 iconeImage.gameObject.SetActive(false);
                 moveImage.gameObject.SetActive(true);
                 StartGame();
