@@ -2,13 +2,16 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEditor.PackageManager;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI highScoreText;
     [SerializeField] private Animator transitionAnim;
+    Button jouer;
 
     private void Start()
     {
@@ -16,6 +19,12 @@ public class MainMenu : MonoBehaviour
         transitionAnim.SetTrigger("Debut");
     }
 
+    private void Awake()
+    {
+        jouer = GameObject.Find("Play").GetComponent<Button>();
+        if (jouer == null)
+            Debug.LogError("Le bouton Play dans la section Main/Canvas/MainMenu n'a pas été trouvé. ");
+    }
     public void PlayGame()
     {
         StartCoroutine(WaitAndLoad());
@@ -23,6 +32,7 @@ public class MainMenu : MonoBehaviour
 
     IEnumerator WaitAndLoad()
     {
+        jouer.enabled = false;
         transitionAnim.SetTrigger("Fin");
         yield return new WaitForSeconds(1.5f);
         SceneManager.LoadSceneAsync(1);
