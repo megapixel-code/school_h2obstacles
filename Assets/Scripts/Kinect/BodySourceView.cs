@@ -164,57 +164,53 @@ public class BodySourceView : MonoBehaviour
         Vector3 spineBasePos = GetVector3FromJoint(body.Joints[Kinect.JointType.SpineBase]);
         bodyObject.transform.localPosition = new Vector3(0f, -spineBasePos.y, 0f);
 
-        for (Kinect.JointType jt = Kinect.JointType.SpineBase; jt <= Kinect.JointType.ThumbRight; jt++)
-        {
-            Kinect.Joint sourceJoint = body.Joints[jt];
-            Kinect.Joint? targetJoint = null;
-            
-            if(_BoneMap.ContainsKey(jt))
+            for (Kinect.JointType jt = Kinect.JointType.SpineBase; jt <= Kinect.JointType.ThumbRight; jt++)
             {
-                targetJoint = body.Joints[_BoneMap[jt]];
-            }
-            
-            Transform jointObj = bodyObject.transform.Find(jt.ToString());
-            jointObj.localPosition = GetVector3FromJoint(sourceJoint);
-            Renderer renderer = jointObj.GetComponent<Renderer>();
+                Kinect.Joint sourceJoint = body.Joints[jt];
+                Kinect.Joint? targetJoint = null;
 
-            if (sourceJoint.TrackingState == Kinect.TrackingState.Tracked)
-            {
-                renderer.material.color = JointTrackedColor;
-            }
-            else if (sourceJoint.TrackingState == Kinect.TrackingState.Inferred)
-            {
-                renderer.material.color = JointInferredColor;
-            }
-            else
-            {
-                renderer.material.color = Color.gray;
-            }
+                if (_BoneMap.ContainsKey(jt))
+                {
+                    targetJoint = body.Joints[_BoneMap[jt]];
+                }
 
-            LineRenderer lr = jointObj.GetComponent<LineRenderer>();
-            if(targetJoint.HasValue)
-            {
-                lr.enabled = true;
+                Transform jointObj = bodyObject.transform.Find(jt.ToString());
+                jointObj.localPosition = GetVector3FromJoint(sourceJoint);
+                Renderer renderer = jointObj.GetComponent<Renderer>();
 
-                lr.SetPosition(0, jointObj.position);
+                if (sourceJoint.TrackingState == Kinect.TrackingState.Tracked)
+                {
+                    renderer.material.color = JointTrackedColor;
+                }
+                else if (sourceJoint.TrackingState == Kinect.TrackingState.Inferred)
+                {
+                    renderer.material.color = JointInferredColor;
+                }
+                else
+                {
+                    renderer.material.color = Color.gray;
+                }
 
-                lr.SetPosition(1, bodyObject.transform.TransformPoint(
-                    GetVector3FromJoint(targetJoint.Value)
-                ));
+                LineRenderer lr = jointObj.GetComponent<LineRenderer>();
+                if (targetJoint.HasValue)
+                {
+                    lr.enabled = true;
 
-                lr.startColor = GetBoneColorForState(
-                    sourceJoint.TrackingState
-                );
+                    lr.SetPosition(0, jointObj.position);
 
-                lr.endColor = GetBoneColorForState(
-                    targetJoint.Value.TrackingState
-                );
+                    lr.SetPosition(1, bodyObject.transform.TransformPoint(
+                        GetVector3FromJoint(targetJoint.Value)
+                    ));
+
+                    lr.startColor = GetBoneColorForState(sourceJoint.TrackingState);
+
+                    lr.endColor = GetBoneColorForState(targetJoint.Value.TrackingState);
+                }
+                else
+                {
+                    lr.enabled = false;
+                }
             }
-            else
-            {
-                lr.enabled = false;
-            }
-        }
     }
     
     private static Color GetColorForState(Kinect.TrackingState state)
