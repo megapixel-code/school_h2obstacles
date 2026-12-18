@@ -13,6 +13,7 @@ public class PauseMenu : MonoBehaviour
     public TextMeshProUGUI countdownText;
     public static bool isPaused;
     public static bool isResuming;
+    public static bool isRestarting;
     private Coroutine _resumeCoroutine;
     AudioManagerGame audioManager;
 
@@ -25,6 +26,15 @@ public class PauseMenu : MonoBehaviour
     {
         pauseMenu.SetActive(false);
         countdownText.gameObject.SetActive(false);
+
+        if (isRestarting)
+        {
+            isRestarting = false;
+            isResuming = true;
+            Time.timeScale = 0f;
+            countdownText.gameObject.SetActive(true);
+            _resumeCoroutine = StartCoroutine(ResumeAfterDelay(2));
+        }
     }
 
     private void Update()
@@ -67,11 +77,12 @@ public class PauseMenu : MonoBehaviour
     public void Retry() // Recommance sans Tutoriel
     {
         gameOverMenu.SetActive(false);
-        Time.timeScale = 1f;
-        SceneManager.LoadSceneAsync(2);
-        GameManager.instance.RestartGame();
-        countdownText.gameObject.SetActive(true);
-        _resumeCoroutine = StartCoroutine(ResumeAfterDelay(4));
+
+        GameManager.restart = true;
+        isRestarting = true;
+
+        Destroy(GameManager.instance);
+        SceneManager.LoadSceneAsync(1);
     }
 
     public void Resume()

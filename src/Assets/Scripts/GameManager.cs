@@ -41,6 +41,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] float maxSpeedObstacles = 3f;
     AudioManagerGame audioManager;
     public int goTuto;
+    public static bool restart = false;
     [SerializeField] private TextMeshProUGUI changeStateText;
 
     private int lastObstacleType = -1;
@@ -51,6 +52,13 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        if (restart)
+        {
+            goTuto = 0;
+            restart = false;
+            StartGame();
+            return;
+        }
         goTuto = 1;
         Tutoriel1();
     }
@@ -189,24 +197,6 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-    }
-
-    public void RestartGame()
-    {
-        Time.timeScale = 1f;
-        gameOverMenu.SetActive(false);
-        speedObstacles = minSpeed;
-        nbObstaclesFranchis = 0;
-        goodTiming = false;
-        inMarquage = false;
-        erreurCol = false;
-        highScoreText.text = "Meilleur score : " + PlayerPrefs.GetInt("HighScore", 0).ToString();
-        canCreate = true;
-        goTuto = 0;
-        textTuto.text = "";
-        changeStateText.text = "";
-        canCreate = true;
-        goTuto = 0;
     }
 
     public int GetNextObstacleType()
