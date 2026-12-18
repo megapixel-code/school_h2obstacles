@@ -33,7 +33,7 @@ public class PauseMenu : MonoBehaviour
             isResuming = true;
             Time.timeScale = 0f;
             countdownText.gameObject.SetActive(true);
-            _resumeCoroutine = StartCoroutine(ResumeAfterDelay(2));
+            _resumeCoroutine = StartCoroutine(ResumeAfterDelay(9));
         }
     }
 
