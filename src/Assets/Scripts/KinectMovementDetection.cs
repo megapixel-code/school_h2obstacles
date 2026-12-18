@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
-using System.Diagnostics;
 using TMPro;
 using UnityEngine;
 using Windows.Kinect;
@@ -11,7 +10,7 @@ public class KinectMovementDetection : MonoBehaviour
 {
     private KinectSensor _sensor;
     private BodyFrameReader _reader;
-    private Body[] _bodies = null;
+    public Body[] _bodies = null;
 
     // Gestures detection thresholds
     private const float WaveGestureThreshold = 1.0f;
@@ -26,6 +25,8 @@ public class KinectMovementDetection : MonoBehaviour
         get { return _currentState; }
         set { _currentState = value; }
     }
+
+    private ulong trackingID = 0;
 
     private ChangeState _changeState;
 
@@ -94,21 +95,27 @@ public class KinectMovementDetection : MonoBehaviour
                 }
 
                 frame.GetAndRefreshBodyData(_bodies);
-
                 Body firstTrackedBody = null;
-                int i = 0;
                 foreach (var body in _bodies)
                 {
-                    i++;
-                    if (IsBodyDetected(body))
+                    if (trackingID == 0 && body.TrackingId != 0)
                     {
+                        trackingID = body.TrackingId;
+                    }
+                    Debug.Log($"trackingId: {trackingID} | Body ID: {body.TrackingId} | IsTracked: {IsBodyDetected(body)}");
+                    if (trackingID != 0 && body != null && body.TrackingId == trackingID)
+                    {
+                        Debug.Log($"Im in !!!!!");
                         firstTrackedBody = body;
-                        break;
                     }
                 }
 
-                if (firstTrackedBody != null)
+                if (!IsBodyDetected(firstTrackedBody))
                 {
+                    trackingID = 0;
+                }
+                else 
+                { 
                     DetectMovement(firstTrackedBody);
                     DetectGestures(firstTrackedBody);
                 }
