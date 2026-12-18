@@ -55,7 +55,7 @@ public class GameManager : MonoBehaviour
         Tutoriel1();
     }
 
-    private void StartGame()
+    public void StartGame()
     {
         speedObstacles = minSpeed;
         nbObstaclesFranchis = 0;
@@ -147,15 +147,15 @@ public class GameManager : MonoBehaviour
     {
         if (goodTiming)
         {
-            combo++;
-            textCombo.SetText("x" + (combo + 1));
+            AugmenteScore();
+            AugmenteScore();
+            textCombo.SetText("+2");
         }
         else
         {
-            combo = 0;
+            AugmenteScore();
             textCombo.SetText("");
         }
-        AugmenteScore();
         AugmenteVitesse();
         goodTiming = false;
         inMarquage = false;
@@ -189,6 +189,24 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+    }
+
+    public void RestartGame()
+    {
+        Time.timeScale = 1f;
+        gameOverMenu.SetActive(false);
+        speedObstacles = minSpeed;
+        nbObstaclesFranchis = 0;
+        goodTiming = false;
+        inMarquage = false;
+        erreurCol = false;
+        highScoreText.text = "Meilleur score : " + PlayerPrefs.GetInt("HighScore", 0).ToString();
+        canCreate = true;
+        goTuto = 0;
+        textTuto.text = "";
+        changeStateText.text = "";
+        canCreate = true;
+        goTuto = 0;
     }
 
     public int GetNextObstacleType()
